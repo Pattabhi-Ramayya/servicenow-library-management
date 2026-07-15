@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServiceNow Library Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">LM</div>
+        <div>
+          <h1>Library Manager</h1>
+          <p>ServiceNow project prototype</p>
+        </div>
+      </div>
+
+      <div class="session-panel">
+        <label for="personaSelect">Impersonate</label>
+        <select id="personaSelect"></select>
+        <div id="roleBadge" class="role-badge"></div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary">
+        <button class="nav-item active" data-view="catalog">Catalog</button>
+        <button class="nav-item" data-view="requests">Requests</button>
+        <button class="nav-item" data-view="reports">Reports</button>
+        <button class="nav-item" data-view="admin">Admin</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Role-based borrowing workflow</p>
+          <h2 id="viewTitle">Catalog</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="resetDemoBtn" class="ghost-button" type="button">Reset Demo Data</button>
+        </div>
+      </header>
+
+      <section id="alertRegion" class="alert-region" aria-live="polite"></section>
+
+      <section id="catalogView" class="view active-view">
+        <div class="toolbar">
+          <div class="search-box">
+            <label for="bookSearch">Search books</label>
+            <input id="bookSearch" type="search" placeholder="Title, author, or category">
+          </div>
+          <button id="addBookBtn" class="primary-button librarian-only" type="button">Add Book</button>
+        </div>
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </section>
+
+      <section id="requestsView" class="view">
+        <div class="toolbar">
+          <div class="search-box">
+            <label for="requestFilter">Request status</label>
+            <select id="requestFilter">
+              <option value="all">All requests</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Returned">Returned</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Book</th>
+                <th>Requested By</th>
+                <th>Status</th>
+                <th>Request Date</th>
+                <th>Return Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requestRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reportsView" class="view">
+        <div class="report-grid">
+          <article class="report-panel">
+            <div class="panel-heading">
+              <h3>Most Borrowed Books</h3>
+              <span>Approved + returned</span>
+            </div>
+            <div id="borrowedReport" class="bar-chart"></div>
+          </article>
+          <article class="report-panel">
+            <div class="panel-heading">
+              <h3>Active Book Requests</h3>
+              <span>Submitted + approved</span>
+            </div>
+            <div id="activeReport" class="status-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="adminView" class="view">
+        <div class="admin-grid">
+          <article class="admin-panel">
+            <h3>Configured Roles</h3>
+            <div id="roleList" class="key-list"></div>
+          </article>
+          <article class="admin-panel">
+            <h3>Demo Users</h3>
+            <div id="userList" class="key-list"></div>
+          </article>
+          <article class="admin-panel wide">
+            <h3>ACL Summary</h3>
+            <div id="aclList" class="acl-grid"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="bookDialog">
+    <form method="dialog" id="bookForm" class="modal-form">
+      <header>
+        <h3 id="bookDialogTitle">Add Book</h3>
+        <button class="icon-button" value="cancel" type="submit" aria-label="Close">x</button>
+      </header>
+      <input type="hidden" id="bookIdInput">
+      <div class="field-grid">
+        <label>Book ID
+          <input id="bookCodeInput" required>
+        </label>
+        <label>Title
+          <input id="titleInput" required>
+        </label>
+        <label>Author
+          <input id="authorInput" required>
+        </label>
+        <label>Category
+          <select id="categoryInput" required>
+            <option>Fiction</option>
+            <option>Science</option>
+            <option>Technology</option>
+            <option>History</option>
+            <option>Management</option>
+          </select>
+        </label>
+        <label>Availability Status
+          <select id="availabilityInput" required>
+            <option>Available</option>
+            <option>Borrowed</option>
+            <option>Unavailable</option>
+          </select>
+        </label>
+        <label>Total Copies
+          <input id="copiesInput" type="number" min="1" required>
+        </label>
+      </div>
+      <footer>
+        <button class="ghost-button" value="cancel" type="submit">Cancel</button>
+        <button class="primary-button" id="saveBookBtn" value="default" type="submit">Save Book</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
